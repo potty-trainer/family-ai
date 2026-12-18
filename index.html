@@ -1,0 +1,53 @@
+!DOCTYPE html
+html
+head
+    titleFamily AI Chattitle
+    meta name=viewport content=width=device-width, initial-scale=1.0
+    style
+        body { font-family sans-serif; max-width 600px; margin 20px auto; padding 10px; background #f4f4f9; }
+        #chat-box { height 70vh; border 1px solid #ccc; overflow-y scroll; padding 15px; background white; margin-bottom 10px; border-radius 8px; }
+        input { width 80%; padding 10px; border-radius 5px; border 1px solid #ccc; }
+        button { padding 10px; border-radius 5px; border none; background #007bff; color white; cursor pointer; }
+    style
+head
+body
+    h2Family AIh2
+    div id=chat-boxdiv
+    input type=text id=user-input placeholder=Type a message...
+    button onclick=sendMessage()Sendbutton
+
+    script
+         REPLACE THIS URL with your current Cloudflare link
+        const CLOUDFLARE_URL = httpsmuscle-southampton-adds-trained.trycloudflare.comapiv1chatcompletions;
+
+        async function sendMessage() {
+            const input = document.getElementById('user-input');
+            const chatBox = document.getElementById('chat-box');
+            const message = input.value;
+            if (!message) return;
+
+            chatBox.innerHTML += `pbYoub ${message}p`;
+            input.value = '';
+
+            try {
+                const response = await fetch(CLOUDFLARE_URL, {
+                    method 'POST',
+                    headers { 'Content-Type' 'applicationjson' },
+                    body JSON.stringify({
+                        model gemma,  Change to your model name if different
+                        messages [{ role user, content message }],
+                        stream false
+                    })
+                });
+
+                const data = await response.json();
+                const reply = data.choices[0].message.content;
+                chatBox.innerHTML += `pbAIb ${reply}p`;
+                chatBox.scrollTop = chatBox.scrollHeight;
+            } catch (e) {
+                chatBox.innerHTML += `p style=colorred;Error ${e.message}p`;
+            }
+        }
+    script
+body
+html
